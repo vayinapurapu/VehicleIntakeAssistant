@@ -1,0 +1,317 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+    "schema_version": "v2.4",
+    "name_for_human": "Vehicle PDF Processing API",
+    "description_for_human": "Processes vehicle report PDFs stored in SharePoint. Extracts make, model, year, VIN, odometer reading, price and the vehicle image, then records each vehicle as a row in a SharePoint list.\n",
+    "description_for_model": "Processes vehicle report PDFs stored in SharePoint. Extracts make, model, year, VIN, odometer reading, price and the vehicle image, then records each vehicle as a row in a SharePoint list.\n",
+    "contact_email": "publisher-email@example.com",
+    "namespace": "vehilceagentdemo",
+    "capabilities": {},
+    "functions": [
+        {
+            "name": "listVehicles",
+            "description": "Returns vehicles already stored in the vehicle list, including make, model, year, VIN, odometer reading and price. Optionally filter to a single VIN. Use this to answer questions about existing inventory or to look up a specific vehicle by VIN.\n",
+            "capabilities": {
+                "response_semantics": {
+                    "data_path": "$",
+                    "static_template": {
+                        "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                        "type": "AdaptiveCard",
+                        "version": "1.0",
+                        "body": [
+                            {
+                                "type": "Container",
+                                "items": [
+                                    {
+                                        "type": "TextBlock",
+                                        "text": "This is your adaptive card template",
+                                        "weight": "bolder",
+                                        "size": "medium"
+                                    },
+                                    {
+                                        "type": "ColumnSet",
+                                        "columns": [
+                                            {
+                                                "type": "Column",
+                                                "width": "auto",
+                                                "items": [
+                                                    {
+                                                        "type": "Image",
+                                                        "url": "https://github.com/microsoft/kiota/blob/main/vscode/packages/microsoft-kiota/images/logo.png?raw=true",
+                                                        "altText": "Kiota logo",
+                                                        "size": "medium",
+                                                        "style": "person"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "Column",
+                                                "width": "auto",
+                                                "items": [
+                                                    {
+                                                        "type": "TextBlock",
+                                                        "text": "Adaptive Card",
+                                                        "weight": "bolder",
+                                                        "wrap": true
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "Container",
+                                "items": [
+                                    {
+                                        "type": "TextBlock",
+                                        "text": "Now that we have defined the adaptive card template, one can go to the plugin manifest file and edit it to create a card that displays the relevant information for their users.",
+                                        "wrap": true
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "ColumnSet",
+                                "columns": [
+                                    {
+                                        "type": "Column",
+                                        "width": "auto",
+                                        "items": [
+                                            {
+                                                "type": "TextBlock",
+                                                "horizontalAlignment": "center",
+                                                "text": "Learn about [Adaptive Cards](https://adaptivecards.io/)",
+                                                "wrap": true
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "Column",
+                                        "width": "auto",
+                                        "items": [
+                                            {
+                                                "type": "TextBlock",
+                                                "horizontalAlignment": "center",
+                                                "text": "Learn about [API Plugin for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-api-plugins)",
+                                                "wrap": true
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "name": "processNewVehiclePdfs",
+            "description": "Finds every vehicle report PDF marked &apos;New&apos; in the SharePoint document library, extracts make, model, year, VIN, odometer reading, price and the vehicle image, creates a row for each in the vehicle list, and marks the source document &apos;Completed&apos;. Returns a summary of what was processed. Use this when the user asks to process, import, or ingest new vehicle reports or documents.\n",
+            "capabilities": {
+                "response_semantics": {
+                    "data_path": "$",
+                    "static_template": {
+                        "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                        "type": "AdaptiveCard",
+                        "version": "1.0",
+                        "body": [
+                            {
+                                "type": "Container",
+                                "items": [
+                                    {
+                                        "type": "TextBlock",
+                                        "text": "This is your adaptive card template",
+                                        "weight": "bolder",
+                                        "size": "medium"
+                                    },
+                                    {
+                                        "type": "ColumnSet",
+                                        "columns": [
+                                            {
+                                                "type": "Column",
+                                                "width": "auto",
+                                                "items": [
+                                                    {
+                                                        "type": "Image",
+                                                        "url": "https://github.com/microsoft/kiota/blob/main/vscode/packages/microsoft-kiota/images/logo.png?raw=true",
+                                                        "altText": "Kiota logo",
+                                                        "size": "medium",
+                                                        "style": "person"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "Column",
+                                                "width": "auto",
+                                                "items": [
+                                                    {
+                                                        "type": "TextBlock",
+                                                        "text": "Adaptive Card",
+                                                        "weight": "bolder",
+                                                        "wrap": true
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "Container",
+                                "items": [
+                                    {
+                                        "type": "TextBlock",
+                                        "text": "Now that we have defined the adaptive card template, one can go to the plugin manifest file and edit it to create a card that displays the relevant information for their users.",
+                                        "wrap": true
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "ColumnSet",
+                                "columns": [
+                                    {
+                                        "type": "Column",
+                                        "width": "auto",
+                                        "items": [
+                                            {
+                                                "type": "TextBlock",
+                                                "horizontalAlignment": "center",
+                                                "text": "Learn about [Adaptive Cards](https://adaptivecards.io/)",
+                                                "wrap": true
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "Column",
+                                        "width": "auto",
+                                        "items": [
+                                            {
+                                                "type": "TextBlock",
+                                                "horizontalAlignment": "center",
+                                                "text": "Learn about [API Plugin for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-api-plugins)",
+                                                "wrap": true
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "name": "processVehicleDocument",
+            "description": "Processes a single vehicle report PDF in the SharePoint document library, identified by its item id. Extracts the vehicle details and image and creates a row in the vehicle list. Use this when the user references one specific document or item id rather than the whole queue.\n",
+            "capabilities": {
+                "response_semantics": {
+                    "data_path": "$",
+                    "static_template": {
+                        "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                        "type": "AdaptiveCard",
+                        "version": "1.0",
+                        "body": [
+                            {
+                                "type": "Container",
+                                "items": [
+                                    {
+                                        "type": "TextBlock",
+                                        "text": "This is your adaptive card template",
+                                        "weight": "bolder",
+                                        "size": "medium"
+                                    },
+                                    {
+                                        "type": "ColumnSet",
+                                        "columns": [
+                                            {
+                                                "type": "Column",
+                                                "width": "auto",
+                                                "items": [
+                                                    {
+                                                        "type": "Image",
+                                                        "url": "https://github.com/microsoft/kiota/blob/main/vscode/packages/microsoft-kiota/images/logo.png?raw=true",
+                                                        "altText": "Kiota logo",
+                                                        "size": "medium",
+                                                        "style": "person"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "Column",
+                                                "width": "auto",
+                                                "items": [
+                                                    {
+                                                        "type": "TextBlock",
+                                                        "text": "Adaptive Card",
+                                                        "weight": "bolder",
+                                                        "wrap": true
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "Container",
+                                "items": [
+                                    {
+                                        "type": "TextBlock",
+                                        "text": "Now that we have defined the adaptive card template, one can go to the plugin manifest file and edit it to create a card that displays the relevant information for their users.",
+                                        "wrap": true
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "ColumnSet",
+                                "columns": [
+                                    {
+                                        "type": "Column",
+                                        "width": "auto",
+                                        "items": [
+                                            {
+                                                "type": "TextBlock",
+                                                "horizontalAlignment": "center",
+                                                "text": "Learn about [Adaptive Cards](https://adaptivecards.io/)",
+                                                "wrap": true
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "Column",
+                                        "width": "auto",
+                                        "items": [
+                                            {
+                                                "type": "TextBlock",
+                                                "horizontalAlignment": "center",
+                                                "text": "Learn about [API Plugin for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-api-plugins)",
+                                                "wrap": true
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    ],
+    "runtimes": [
+        {
+            "type": "OpenApi",
+            "auth": {
+                "type": "ApiKeyPluginVault",
+                "reference_id": "326a9fef-bbd5-405d-92aa-ee2fe08b491f"
+            },
+            "spec": {
+                "url": "apiSpecificationFile/openapi.yaml"
+            },
+            "run_for_functions": [
+                "processNewVehiclePdfs",
+                "processVehicleDocument",
+                "listVehicles"
+            ]
+        }
+    ]
+}

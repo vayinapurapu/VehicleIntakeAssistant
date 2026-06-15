@@ -1,0 +1,66 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.3/schema.json",
+    "schema_version": "v2.3",
+    "name_for_human": "Vehicle PDF Processing",
+    "description_for_human": "Processes vehicle report PDFs from SharePoint and lists recorded vehicles.",
+    "description_for_model": "Extracts vehicle details (make, model, year, VIN, odometer, price) and images from vehicle report PDFs stored in a SharePoint document library, writes them to a SharePoint list, and lists recorded vehicles. Supports processing the whole 'New' queue, processing one document by id, and querying vehicles by VIN.",
+    "namespace": "vehicleintake",
+    "functions": [
+        {
+            "name": "processNewVehiclePdfs",
+            "description": "Process all vehicle PDFs marked New in SharePoint and record each vehicle.",
+            "capabilities": {
+                "response_semantics": {
+                    "data_path": "$.vehicles",
+                    "properties": {
+                        "title": "$.make",
+                        "subtitle": "$.model"
+                    }
+                }
+            }
+        },
+        {
+            "name": "processVehicleDocument",
+            "description": "Process one specific vehicle PDF document by its SharePoint item id.",
+            "capabilities": {
+                "response_semantics": {
+                    "data_path": "$",
+                    "properties": {
+                        "title": "$.make",
+                        "subtitle": "$.vin"
+                    }
+                }
+            }
+        },
+        {
+            "name": "listVehicles",
+            "description": "List recorded vehicles, optionally filtered by VIN.",
+            "capabilities": {
+                "response_semantics": {
+                    "data_path": "$.vehicles",
+                    "properties": {
+                        "title": "$.title",
+                        "subtitle": "$.vin"
+                    }
+                }
+            }
+        }
+    ],
+    "runtimes": [
+        {
+            "type": "OpenApi",
+            "auth": {
+                "type": "ApiKeyPluginVault",
+                "reference_id": "326a9fef-bbd5-405d-92aa-ee2fe08b491f"
+            },
+            "spec": {
+                "url": "apiSpecificationFile/openapi.yaml"
+            },
+            "run_for_functions": [
+                "processNewVehiclePdfs",
+                "processVehicleDocument",
+                "listVehicles"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,148 @@
+openapi: "3.0.2"
+info:
+  title: Vehicle PDF Processing API
+  description: >
+    Processes vehicle report PDFs stored in SharePoint. Extracts make, model,
+    year, VIN, odometer reading, price and the vehicle image, then records each
+    vehicle as a row in a SharePoint list.
+  version: "1.0.0"
+servers:
+  # Replace with your deployed Function App base URL (keep the trailing /api).
+  - url: https://func-vehicle-agent-001.azurewebsites.net/api
+paths:
+  /process-new-pdfs:
+    post:
+      operationId: processNewVehiclePdfs
+      summary: Process all new vehicle PDF reports in SharePoint
+      description: >
+        Finds every vehicle report PDF marked 'New' in the SharePoint document
+        library, extracts make, model, year, VIN, odometer reading, price and
+        the vehicle image, creates a row for each in the vehicle list, and marks
+        the source document 'Completed'. Returns a summary of what was processed.
+        Use this when the user asks to process, import, or ingest new vehicle
+        reports or documents.
+      responses:
+        "200":
+          description: Summary of processed vehicles
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProcessResult"
+        "500":
+          description: Processing error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /process-document:
+    post:
+      operationId: processVehicleDocument
+      summary: Process one specific vehicle PDF by its document id
+      description: >
+        Processes a single vehicle report PDF in the SharePoint document library,
+        identified by its item id. Extracts the vehicle details and image and
+        creates a row in the vehicle list. Use this when the user references one
+        specific document or item id rather than the whole queue.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [itemId]
+              properties:
+                itemId:
+                  type: string
+                  description: The SharePoint document-library item id to process.
+      responses:
+        "200":
+          description: Result for the processed document
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vehicle"
+        "400":
+          description: Missing itemId
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Processing error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /vehicles:
+    get:
+      operationId: listVehicles
+      summary: List vehicles already recorded in SharePoint
+      description: >
+        Returns vehicles already stored in the vehicle list, including make,
+        model, year, VIN, odometer reading and price. Optionally filter to a
+        single VIN. Use this to answer questions about existing inventory or to
+        look up a specific vehicle by VIN.
+      parameters:
+        - name: vin
+          in: query
+          required: false
+          description: Optional VIN to return a single vehicle.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Matching vehicles
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VehicleList"
+        "500":
+          description: Query error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  securitySchemes:
+    functionKey:
+      type: apiKey
+      in: header
+      name: x-functions-key
+  schemas:
+    Vehicle:
+      type: object
+      properties:
+        make: { type: string }
+        model: { type: string }
+        year: { type: string }
+        vin: { type: string }
+        odometerReading: { type: string }
+        vehiclePrice: { type: string }
+        newListItemId: { type: string }
+        imageAttached: { type: boolean }
+    VehicleList:
+      type: object
+      properties:
+        count: { type: integer }
+        vehicles:
+          type: array
+          items:
+            $ref: "#/components/schemas/Vehicle"
+    ProcessResult:
+      type: object
+      properties:
+        processed: { type: integer }
+        vehicles:
+          type: array
+          items:
+            $ref: "#/components/schemas/Vehicle"
+        errors:
+          type: array
+          items:
+            type: object
+    Error:
+      type: object
+      properties:
+        error: { type: string }
+security:
+  - functionKey: []
