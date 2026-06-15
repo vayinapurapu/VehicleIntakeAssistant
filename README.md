@@ -74,3 +74,6 @@ A sample dataset `evals/prompts.json` is created in this project to help you get
 ## Addition information and references
 
 - [Declarative agents for Microsoft 365](https://aka.ms/teams-toolkit-declarative-agent)
+repo link: https://github.com/vayinapurapu/VehicleIntakeAssistant
+reformed url with PAT
+https://[REDACTED]@github.com/vayinapurapu/VehicleIntakeAssistant
