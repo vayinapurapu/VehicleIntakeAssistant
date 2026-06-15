@@ -23,23 +23,23 @@ With the declarative agent, you can build a custom version of Copilot that can b
 
 ## What's included in the template
 
-| Folder       | Contents                                                                                 |
-| ------------ | ---------------------------------------------------------------------------------------- |
-| `.vscode`    | VSCode files for debugging                                                               |
+| Folder       | Contents                                                                           |
+| ------------ | ---------------------------------------------------------------------------------- |
+| `.vscode`    | VSCode files for debugging                                                         |
 | `appPackage` | Templates for the application manifest, the GPT manifest and the API specification |
-| `env`        | Environment files                                                                        |
+| `env`        | Environment files                                                                  |
 
 The following files can be customized and demonstrate an example implementation to get you started.
 
-| File                               | Contents                                                                     |
-| ---------------------------------- | ---------------------------------------------------------------------------- |
-| `appPackage/declarativeAgent.json` | Define the behaviour and configurations of the declarative agent.            |
+| File                               | Contents                                                               |
+| ---------------------------------- | ---------------------------------------------------------------------- |
+| `appPackage/declarativeAgent.json` | Define the behaviour and configurations of the declarative agent.      |
 | `appPackage/manifest.json`         | application manifest that defines metadata for your declarative agent. |
 
 The following are Microsoft 365 Agents Toolkit specific project files. You can [visit a complete guide on Github](https://github.com/OfficeDev/TeamsFx/wiki/Teams-Toolkit-Visual-Studio-Code-v5-Guide#overview) to understand how Microsoft 365 Agents Toolkit works.
 
-| File           | Contents                                                                                                                                  |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| File             | Contents                                                                                                                                                 |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `m365agents.yml` | This is the main Microsoft 365 Agents Toolkit project file. The project file defines two primary things: Properties and configuration Stage definitions. |
 
 ## Extend the template
@@ -59,12 +59,12 @@ Install the Microsoft 365 Copilot Agent Evaluations CLI (`@microsoft/m365-copilo
 1. Run `npm install -g @microsoft/m365-copilot-eval`
 2. Add the following environment variables. See [here](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/evaluations-cli-get-env-values#get-your-azure-openai-endpoint-and-api-key) on how to get them.
 
-    ```
-    AZURE_AI_OPENAI_ENDPOINT=
-    AZURE_AI_API_KEY=
-    AZURE_AI_API_VERSION=
-    AZURE_AI_MODEL_NAME=
-    ```
+   ```
+   AZURE_AI_OPENAI_ENDPOINT=
+   AZURE_AI_API_KEY=
+   AZURE_AI_API_VERSION=
+   AZURE_AI_MODEL_NAME=
+   ```
 
 3. Provision the project first (select **Provision** in the Microsoft 365 Agents Toolkit) so the agent is available in your tenant before evaluation. Skip this step if you have already provisioned (or started a local debug session) for this project.
 4. Run `runevals` or `runevals --env dev`
@@ -74,6 +74,7 @@ A sample dataset `evals/prompts.json` is created in this project to help you get
 ## Addition information and references
 
 - [Declarative agents for Microsoft 365](https://aka.ms/teams-toolkit-declarative-agent)
-repo link: https://github.com/vayinapurapu/VehicleIntakeAssistant
+  repo link: https://github.com/vayinapurapu/VehicleIntakeAssistant
 
 <!-- Removed exposed Personal Access Token (PAT) URL. If you committed a PAT here, revoke it immediately in GitHub settings. -->
+<!-- Removed command that contained an embedded PAT. -->
